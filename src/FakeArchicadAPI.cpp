@@ -2,6 +2,8 @@
 #include <random>
 #include <sstream>
 
+/*Construction of Dummy Wall */
+
 Wall FakeArchicadAPI::CreateDummyWall() {
     Wall wall;
     wall.guid = GenerateGUID();
@@ -11,6 +13,7 @@ Wall FakeArchicadAPI::CreateDummyWall() {
     return wall;
 }
 
+/*Generates Unique UID */
 std::string FakeArchicadAPI::GenerateGUID() {
     std::stringstream ss;
     std::random_device rd;

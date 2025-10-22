@@ -3,32 +3,38 @@ from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 import datetime
 
-# Pydantic modeli ile gelen veriyi tanımlıyoruz
+# Define a Pydantic model to describe the structure of incoming data
 class RequestText(BaseModel):
-    user_text: str
-    document_title: str | None = None # Bonus özellik için
+    user_text: str                           # Text input sent from the React frontend
+    document_title: str | None = None        # Optional field for document title (used for bonus feature)
 
+# Create a FastAPI application instance
 app = FastAPI()
 
-# React app'in farklı porttan gelen isteklerine izin ver (CORS)
+# Enable CORS (Cross-Origin Resource Sharing) so the React app on another port can send requests
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Geliştirme için "*" kullanabiliriz
+    allow_origins=["*"],                     # Allow all origins during development
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["*"],                     # Allow all HTTP methods (GET, POST, etc.)
+    allow_headers=["*"],                     # Allow all headers
 )
 
+# Define a POST endpoint to process text input from the frontend
 @app.post("/process_text/")
 async def process_text(request: RequestText):
-    """Gelen metni alır ve ek bilgilerle birlikte JSON olarak döndürür."""
+    """
+    Receives text input and returns a JSON response
+    containing additional server-generated information.
+    """
     return {
-        "received_text": request.user_text,
-        "processed_at": datetime.datetime.utcnow().isoformat(),
-        "server_message": "Text received successfully!",
-        "active_document": request.document_title or "Not provided"
+        "received_text": request.user_text,                         # Echo back the user text
+        "processed_at": datetime.datetime.utcnow().isoformat(),     # Add a UTC timestamp
+        "server_message": "Text received successfully!",            # Add a simple confirmation message
+        "active_document": request.document_title or "Not provided" # Include document title if given
     }
 
+# Define a simple GET endpoint to check if the server is running
 @app.get("/")
 async def root():
     return {"status": "FastAPI server is running."}
