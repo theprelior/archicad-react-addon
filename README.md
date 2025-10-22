@@ -1,7 +1,4 @@
-
-
-```markdown
-# ArchiCAD 29 Web Add-On
+# Web Add-On
 
 ## 🧭 Goal
 Build a modular **web UI plugin** for ArchiCAD 29 that connects a **React frontend**, a **C++ backend add-on**, and a **FastAPI microservice**.
@@ -142,30 +139,6 @@ POST http://127.0.0.1:8000/process_text/
 
 ---
 
-## 🧪 Running Frontend Tests
-
-Unit tests are located in the `/ui` directory and use **Jest** + **React Testing Library**.
-
-To run all tests:
-
-```bash
-cd ui
-npm test
-```
-
-Example test file: `App.test.jsx`
-
-```js
-test('updates wall length input', () => {
-  render(<App />);
-  const lengthInput = screen.getByLabelText(/Length/i);
-  fireEvent.change(lengthInput, { target: { value: 5000 } });
-  expect(lengthInput.value).toBe("5000");
-});
-```
-
----
-
 ## 🧩 Communication Overview
 
 | Component  | Role                    | Port | Description                            |
@@ -206,11 +179,8 @@ Your system is now fully connected and ready to use 🚀
 ---
 
 **Author:** Tolunay "ThePrelior" Akkoyun
-**Project:** ArchiCAD 29 Web Add-On
+**Project:** Web Add-On
 **License:** MIT
 
 ```
-
----
-
 
