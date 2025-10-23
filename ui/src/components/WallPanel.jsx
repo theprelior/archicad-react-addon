@@ -30,6 +30,8 @@ export default function WallPanel({ formParams, setFormParams, generatePreview, 
         <span>{formParams.height}</span>
       </div>
 
+      
+
       <button onClick={generatePreview} disabled={isLoading}>
         {isLoading ? 'Generating...' : 'Generate & Preview Wall'}
       </button>

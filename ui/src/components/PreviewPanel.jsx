@@ -14,8 +14,10 @@ export default function PreviewPanel({ renderedWall }) {
             thickness={renderedWall.thickness}
           />
           <ul>
+            <li><strong>Name:</strong> {renderedWall.name}</li>
             <li><strong>GUID:</strong> {renderedWall.guid}</li>
             <li><strong>Height:</strong> {renderedWall.height / 1000} m</li>
+            <li><strong>Width:</strong> {renderedWall.length / 1000} m</li>
           </ul>
         </div>
       ) : (

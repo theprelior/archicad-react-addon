@@ -8,5 +8,3 @@ include_directories(${CMAKE_SOURCE_DIR}/vendor)
 
 add_executable(addon Server.cpp FakeArchicadAPI.cpp)
 target_include_directories(addon PRIVATE .)
-
-
